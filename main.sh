@@ -108,7 +108,7 @@ mamba activate neovim
 mkdir dev
 cd dev
 
-git config --global receive.denyCurrentBranch warn
+git config --global receive.denyCurrentBranch updateInstead
 
 git clone https://github.com/gauteh/max-m10s-rs.git
 git clone https://github.com/gauteh/sfy.git sfy-code
