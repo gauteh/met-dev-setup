@@ -75,6 +75,12 @@ ln -s ~/.mconda3/envs/neovim/bin/nvim ~/.bin/met-dev/
 	&& sudo apt update \
 	&& sudo apt install gh -y
 
+
+# set up yazi
+curl -fsSL https://yazi-rs.github.io/builds/yazi-keyring.gpg | sudo tee /usr/share/keyrings/yazi-keyring.gpg >/dev/null
+echo 'deb [signed-by=/usr/share/keyrings/yazi-keyring.gpg] https://yazi-rs.github.io/builds/ nightly main' | sudo tee /etc/apt/sources.list.d/yazi-nightly.list >/dev/null
+sudo apt update && sudo apt install -t nightly yazi
+
 if which stow >/dev/null; then
 	cd ~
 	mkdir -p old
