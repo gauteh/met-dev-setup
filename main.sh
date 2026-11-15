@@ -50,7 +50,7 @@ npm install -g @openai/codex
 copilot --allow-all-tools --version
 
 # latex
-sudo apt-get install -y texlive-latex-extra texlive-latex-recommended latexmk texlive-science texlive-bibtex-extra biber
+sudo apt-get install -y texlive-latex-extra texlive-latex-recommended latexmk texlive-science texlive-bibtex-extra biber texlive-lang-other texlive-plain-generic
 
 # set up dev env
 sudo chsh -s /usr/bin/zsh $USER
