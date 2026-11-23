@@ -6,6 +6,9 @@ sudo apt-get update
 
 sudo apt-get install -y git build-essential curl zsh wget tmux git ripgrep stow direnv zoxide tig xclip xsel
 
+# mosh
+sudo ufw allow from 10.112.0.0/16 to any port 60000:60004 proto udp
+
 # rust
 echo "rust."
 curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
