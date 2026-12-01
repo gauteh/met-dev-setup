@@ -223,3 +223,23 @@ vim.lsp.config('rust_analyzer', {
 -- }
 
 
+-- Optional: sync unnamed register with system clipboard
+vim.opt.clipboard = "unnamedplus"
+
+vim.g.clipboard = {
+  name = "OSC 52",
+  copy = {
+    ["+"] = require("vim.ui.clipboard.osc52").copy("+"),
+    ["*"] = require("vim.ui.clipboard.osc52").copy("*"),
+  },
+  -- Keep paste local to avoid terminal hangs when reading clipboard over OSC 52
+  paste = {
+    ["+"] = function()
+      return { vim.fn.split(vim.fn.getreg(""), "\n"), vim.fn.getregtype("") }
+    end,
+    ["*"] = function()
+      return { vim.fn.split(vim.fn.getreg(""), "\n"), vim.fn.getregtype("") }
+    end,
+  },
+}
+
